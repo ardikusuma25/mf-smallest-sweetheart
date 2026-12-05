@@ -67,10 +67,10 @@ def answer(turn):
     recalled = []
     last_companion = None
     for line in history:
-        if line.startswith("companion: "):
-            last_companion = line[len("companion: "):]
-        elif line.startswith("user: "):
-            text = line[len("user: "):]
+        who, _, text = line.partition(": ")
+        if who == "companion":
+            last_companion = text
+        elif who == "user":
             shared = msg_words & {w.lower() for w in words(text) if len(w) >= 3}
             if shared:
                 for n in names_of(text):
